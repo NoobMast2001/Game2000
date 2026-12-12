@@ -22,9 +22,15 @@ if not TOKEN:
     raise ValueError("BOT_TOKEN not found in .env")
 
 # Game settings
-GAME_URL = "https://fishing-attacks-yards-nor.trycloudflare.com"
+GAME_URL = "https://game2000-1yw1.netlify.app"
 # Bot connection
-session = AiohttpSession(proxy="socks5://127.0.0.1:10808")
+PROXY = os.getenv("PROXY")
+
+if PROXY:
+    session = AiohttpSession(proxy=PROXY)
+else:
+    session = AiohttpSession()
+
 bot = Bot(token=TOKEN, session=session)
 
 dp = Dispatcher()
