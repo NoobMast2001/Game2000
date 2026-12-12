@@ -1,0 +1,87 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101820;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 32px;
+    letter-spacing: 3px;
+    color: #20C997;
+}
+
+.container > p {
+    color: #9CA3AF;
+    margin: 10px 0 30px;
+}
+
+.game-card {
+    background: #1B2935;
+    padding: 35px 20px;
+    border-radius: 20px;
+    border: 1px solid #304352;
+}
+
+.score {
+    font-size: 65px;
+    font-weight: bold;
+    color: #20C997;
+}
+
+.game-card p {
+    color: #9CA3AF;
+    margin-bottom: 25px;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#clickBtn {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: #20C997;
+    color: #101820;
+    font-size: 30px;
+    box-shadow: 0 8px 0 #137D60;
+}
+
+#clickBtn:active {
+    transform: translateY(5px);
+    box-shadow: 0 3px 0 #137D60;
+}
+
+.timer {
+    margin-top: 30px;
+    font-size: 18px;
+}
+
+#startBtn {
+    margin-top: 25px;
+    width: 100%;
+    background: #263746;
+    color: white;
+}
