@@ -1,32 +1,82 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game2000 - Clicker</title>
+    <title>GAME2000</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <div class="container">
-        <h1>GAME2000</h1>
-        <p>Clicker Challenge</p>
-
-        <div class="game-card">
-            <div class="score" id="score">0</div>
-            <p>امتیاز شما</p>
-
-            <button id="clickBtn">CLICK!</button>
-
-            <div class="timer">
-                زمان: <span id="timer">10</span>
+    <main class="app">
+        <header class="header">
+            <div class="brand">
+                <h1>GAME<span>2000</span></h1>
+                <p>دنیای بازی‌های فکری و سرگرمی</p>
             </div>
-        </div>
+            <div class="profile">👤</div>
+        </header>
 
-        <button id="startBtn">شروع بازی</button>
-    </div>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="script.js"></script>
+        <section class="welcome">
+            <p>خوش اومدی!</p>
+            <h2>امروز چه بازی‌ای انجام می‌دی؟</h2>
+        </section>
+
+        <section class="categories">
+            <h3>دسته‌بندی بازی‌ها</h3>
+
+            <div class="category-grid">
+                <button class="category-card">
+                    <span>🧩</span>
+                    <strong>Puzzle</strong>
+                    <small>بازی‌های فکری</small>
+                </button>
+
+                <!-- ورود به دسته بازی‌های حافظه -->
+                <button class="category-card" id="memoryCategory">
+                    <span>🧠</span>
+                    <strong>Memory</strong>
+                    <small>تقویت حافظه</small>
+                </button>
+
+                <button class="category-card" id="arcadeCategory">
+                    <span>🎮</span>
+                    <strong>Arcade</strong>
+                    <small>سرعت و هیجان</small>
+                </button>
+
+                <button class="category-card">
+                    <span>♟️</span>
+                    <strong>Strategy</strong>
+                    <small>بازی‌های استراتژیک</small>
+                </button>
+
+                <button class="category-card">
+                    <span>🎯</span>
+                    <strong>Casual</strong>
+                    <small>سرگرمی روزانه</small>
+                </button>
+
+                <button class="category-card">
+                    <span>❓</span>
+                    <strong>Quiz</strong>
+                    <small>درست یا غلط</small>
+                </button>
+            </div>
+        </section>
+
+        <footer>
+            <span>HOME</span>
+            <span>GAMES</span>
+            <span>RECORDS</span>
+            <span>PROFILE</span>
+        </footer>
+    </main>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
+
 </html>

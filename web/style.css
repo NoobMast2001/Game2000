@@ -1,87 +1,950 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #030409;
+    --surface: #0b0d16;
+    --surface-light: #182440;
+    --gold: #ffd166;
+    --gold-light: #fff0b3;
+    --blue: #20cfff;
+    --cyan: #19f0d0;
+    --purple: #a855f7;
+    --text: #f8f8ff;
+    --muted: #9299ad;
+    --border: rgba(255,255,255,.09);
+    --radius: 24px;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    background: #101820;
-    color: white;
-    font-family: Arial, sans-serif;
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    overflow-x: hidden;
+    color: var(--text);
+    font-family: 'Vazirmatn', sans-serif;
+    background:
+        radial-gradient(ellipse at 10% 5%, rgba(255,209,102,.12), transparent 30%),
+        radial-gradient(ellipse at 90% 15%, rgba(32,207,255,.13), transparent 32%),
+        radial-gradient(ellipse at 50% 90%, rgba(168,85,247,.12), transparent 35%),
+        #030409;
 }
 
-.container {
-    width: 90%;
-    max-width: 400px;
-    text-align: center;
-}
-
-h1 {
-    font-size: 32px;
-    letter-spacing: 3px;
-    color: #20C997;
-}
-
-.container > p {
-    color: #9CA3AF;
-    margin: 10px 0 30px;
-}
-
-.game-card {
-    background: #1B2935;
-    padding: 35px 20px;
-    border-radius: 20px;
-    border: 1px solid #304352;
-}
-
-.score {
-    font-size: 65px;
-    font-weight: bold;
-    color: #20C997;
-}
-
-.game-card p {
-    color: #9CA3AF;
-    margin-bottom: 25px;
+button, input {
+    font-family: inherit;
 }
 
 button {
-    border: none;
-    border-radius: 12px;
-    padding: 15px 30px;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
+    color: inherit;
 }
 
-#clickBtn {
-    width: 180px;
-    height: 180px;
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.app {
+    width: min(100% - 36px, 900px);
+    margin: auto;
+    padding: 32px 0 45px;
+    animation: entrance .7s ease both;
+}
+
+/* هدر اصلی */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand h1 {
+    font: 900 34px Arial, sans-serif;
+    letter-spacing: 3px;
+    color: white;
+}
+
+.brand h1 span {
+    color: var(--gold);
+    text-shadow: 0 0 25px rgba(255,209,102,.65);
+}
+
+.brand p {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.profile {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    font-size: 23px;
+    background: linear-gradient(145deg,#202338,#0b0d16);
+    border: 1px solid rgba(255,209,102,.4);
+    box-shadow: 0 0 25px rgba(255,209,102,.12);
+}
+
+/* بنر خوش‌آمدگویی */
+
+.welcome {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 48px 0 42px;
+    padding: 38px 30px;
+    border-radius: 28px;
+    background:
+        linear-gradient(120deg,rgba(255,209,102,.12),transparent 40%),
+        linear-gradient(140deg,#171827,#090d19 65%,#1b1030);
+    border: 1px solid rgba(255,209,102,.25);
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.45),
+        inset 0 1px rgba(255,255,255,.1);
+}
+
+.welcome::before,
+.welcome::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 220px;
+    height: 220px;
     border-radius: 50%;
-    background: #20C997;
-    color: #101820;
-    font-size: 30px;
-    box-shadow: 0 8px 0 #137D60;
+    filter: blur(65px);
 }
 
-#clickBtn:active {
-    transform: translateY(5px);
-    box-shadow: 0 3px 0 #137D60;
+.welcome::before {
+    background: rgba(32,207,255,.22);
+    top: -130px;
+    right: -80px;
+}
+
+.welcome::after {
+    background: rgba(168,85,247,.2);
+    bottom: -150px;
+    left: -70px;
+}
+
+.welcome p {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.welcome h2 {
+    font-size: clamp(20px,4vw,27px);
+    font-weight: 900;
+    line-height: 1.9;
+}
+
+/* دسته‌بندی‌های صفحه اصلی */
+
+.categories h3 {
+    font-size: 19px;
+    font-weight: 900;
+    margin-bottom: 23px;
+}
+
+.categories h3::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 22px;
+    margin-left: 10px;
+    vertical-align: middle;
+    border-radius: 5px;
+    background: linear-gradient(var(--gold),var(--purple));
+    box-shadow: 0 0 15px rgba(255,209,102,.4);
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px;
+}
+
+/* کارت‌های شیشه‌ای صفحه اصلی */
+
+.category-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 175px;
+    padding: 23px 19px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 11px;
+    text-align: right;
+    color: var(--text);
+    font-family: inherit;
+    background: linear-gradient(145deg,rgba(29,35,55,.85),rgba(8,11,20,.96));
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 23px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.35),
+        inset 0 1px rgba(255,255,255,.07);
+    cursor: pointer;
+    transition: transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+
+.category-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 150px;
+    height: 150px;
+    right: -85px;
+    bottom: -95px;
+    border-radius: 50%;
+    background: var(--blue);
+    opacity: .15;
+    filter: blur(45px);
+    transition: .3s ease;
+}
+
+.category-card:nth-child(2)::before,
+.category-card:nth-child(5)::before {
+    background: var(--purple);
+}
+
+.category-card:nth-child(3)::before,
+.category-card:nth-child(6)::before {
+    background: var(--gold);
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(255,209,102,.55);
+    box-shadow:
+        0 22px 45px rgba(0,0,0,.45),
+        0 0 25px rgba(32,207,255,.1);
+}
+
+.category-card:hover::before {
+    opacity: .35;
+    transform: scale(1.4);
+}
+
+.category-card:active {
+    transform: scale(.97);
+}
+
+.category-card span {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    font-size: 28px;
+    background: linear-gradient(145deg,rgba(32,207,255,.15),rgba(168,85,247,.12));
+    border: 1px solid rgba(32,207,255,.25);
+    box-shadow: 0 0 22px rgba(32,207,255,.12);
+}
+
+.category-card strong {
+    font: 900 17px Arial,sans-serif;
+    letter-spacing: .4px;
+}
+
+.category-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* نوار پایین */
+
+footer {
+    position: sticky;
+    bottom: 12px;
+    z-index: 10;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 42px;
+    padding: 19px;
+    background: rgba(10,13,23,.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.4);
+    color: var(--muted);
+    font: 700 11px Arial,sans-serif;
+}
+
+footer span:first-child,
+footer span:hover {
+    color: var(--gold);
+}
+
+/* دکمه بازگشت */
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 19px;
+    color: var(--blue);
+    background: linear-gradient(135deg,#17415c,#28204d);
+    border: 1px solid rgba(32,207,255,.4);
+    border-radius: 14px;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.back-button:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px rgba(255,209,102,.2);
+}
+
+/* پنل بازی‌ها */
+
+.game-panel,
+.number-memory,
+.memory-game,
+.memory-cards-game,
+.sequence-game,
+.catch-game,
+.reaction-game {
+    position: relative;
+    margin-top: 27px;
+    padding: 75px 22px 30px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(32,207,255,.18), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(168,85,247,.2), transparent 45%),
+        linear-gradient(145deg,#182440,#10172b 65%,#17132d);
+    border: 1px solid rgba(32,207,255,.25);
+    border-radius: 25px;
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.35),
+        inset 0 1px rgba(255,255,255,.06);
+}
+
+.game-panel h2,
+.number-memory h1,
+.sequence-game h1,
+.memory-game h1,
+.memory-cards-game h1 {
+    font-size: 23px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.game-panel p,
+.number-memory p,
+.sequence-game p,
+.memory-cards-game p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.score {
+    margin: 24px 0;
+    color: var(--gold);
+    font-size: 60px;
+    font-weight: 900;
+    text-shadow: 0 0 25px rgba(255,209,102,.3);
 }
 
 .timer {
-    margin-top: 30px;
-    font-size: 18px;
+    margin-top: 20px;
+    color: var(--muted);
 }
 
-#startBtn {
-    margin-top: 25px;
+/* دکمه‌های عمومی بازی */
+
+button {
+    border: 1px solid rgba(32,207,255,.45);
+    border-radius: 12px;
+    background: linear-gradient(135deg,#17415c,#28204d);
+    color: var(--blue);
+    font-weight: bold;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+button:hover:not(:disabled) {
+    border-color: var(--gold);
+    color: var(--gold);
+    box-shadow: 0 0 18px rgba(32,207,255,.25);
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* دکمه‌های اختصاصی بازی */
+
+.click-button,
+.start-button,
+#sequenceStart,
+#numberSubmit,
+.game-button {
     width: 100%;
-    background: #263746;
+    padding: 16px;
+    margin-top: 18px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 16px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.click-button,
+#sequenceStart,
+#numberSubmit {
+    color: #17120a;
+    background: linear-gradient(110deg,var(--gold-light),var(--gold),#ff9c38);
+    box-shadow: 0 8px 25px rgba(255,209,102,.2);
+}
+
+.start-button,
+.game-button {
     color: white;
+    background: linear-gradient(120deg,#176080,#48246f);
+}
+
+.click-button:hover,
+.start-button:hover,
+#sequenceStart:hover,
+#numberSubmit:hover,
+.game-button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+}
+
+/* ورودی‌ها */
+
+.game-panel input,
+.number-memory input,
+.number-input {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    color: white;
+    background: linear-gradient(135deg,#152541,#101b34);
+    border: 1px solid rgba(32,207,255,.4);
+    border-radius: 14px;
+    text-align: center;
+    font-size: 18px;
+    outline: none;
+}
+
+.game-panel input:focus,
+.number-memory input:focus,
+.number-input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 20px rgba(25,240,208,.2);
+}
+
+/* آمار بازی */
+
+.memory-stats,
+.game-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 12px;
+    margin: 22px 0;
+    padding: 16px;
+    background: rgba(32,207,255,.07);
+    border: 1px solid rgba(32,207,255,.17);
+    border-radius: 17px;
+}
+
+.memory-stats div,
+.game-stats div {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.memory-stats strong,
+.game-stats strong {
+    display: block;
+    color: var(--gold);
+    font-size: 22px;
+    margin-top: 5px;
+}
+
+/* Number Memory */
+
+.number-display {
+    min-height: 105px;
+    display: grid;
+    place-items: center;
+    margin: 22px 0;
+    padding: 15px;
+    color: var(--cyan);
+    background:
+        radial-gradient(circle,rgba(32,207,255,.23),transparent 75%),
+        linear-gradient(145deg,#15334b,#171d40);
+    border: 1px solid rgba(32,207,255,.4);
+    border-radius: 20px;
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 7px;
+    text-shadow: 0 0 25px rgba(32,207,255,.5);
+}
+
+/* پیام‌های بازی */
+
+#sequenceMessage,
+#numberMessage,
+#gameMessage {
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+/* صفحه دسته‌بندی Memory */
+
+.memory-header {
+    position: relative;
+    text-align: center;
+    padding: 35px 25px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 10%,rgba(32,207,255,.16),transparent 40%),
+        linear-gradient(145deg,#171b2d,#090c16 75%);
+    border: 1px solid rgba(255,209,102,.22);
+    border-radius: 26px;
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.35),
+        inset 0 1px rgba(255,255,255,.08);
+}
+
+.memory-header > a {
+    position: absolute;
+    top: 22px;
+    left: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 17px;
+    color: var(--blue);
+    background: linear-gradient(135deg,#17415c,#28204d);
+    border: 1px solid rgba(32,207,255,.4);
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .25s ease;
+}
+
+.memory-header > a:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 18px rgba(255,209,102,.15);
+    transform: translateY(-2px);
+}
+
+.memory-header h1 {
+    color: var(--gold-light);
+    font-size: 27px;
+    font-weight: 900;
+    margin: 20px 0 9px;
+    text-shadow: 0 0 22px rgba(255,209,102,.2);
+}
+
+.memory-header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.memory-games {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px;
+}
+
+/* کارت‌های بازی حافظه */
+
+.arcade-game-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 205px;
+    padding: 24px;
+    overflow: hidden;
+    color: var(--text);
+    background: linear-gradient(145deg,rgba(27,35,57,.95),rgba(8,12,22,.98));
+    border: 1px solid rgba(32,207,255,.2);
+    border-radius: 23px;
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.3),
+        inset 0 1px rgba(255,255,255,.06);
+    transition: .3s ease;
+}
+
+.arcade-game-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 140px;
+    height: 140px;
+    right: -75px;
+    bottom: -85px;
+    background: var(--blue);
+    opacity: .16;
+    filter: blur(45px);
+    transition: .3s ease;
+}
+
+.arcade-game-card:nth-child(2)::before {
+    background: var(--purple);
+}
+
+.arcade-game-card:nth-child(3)::before {
+    background: var(--gold);
+}
+
+.arcade-game-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(255,209,102,.55);
+    box-shadow:
+        0 22px 45px rgba(0,0,0,.4),
+        0 0 25px rgba(32,207,255,.1);
+}
+
+.arcade-game-card:hover::before {
+    opacity: .35;
+    transform: scale(1.3);
+}
+
+.arcade-game-icon {
+    width: 57px;
+    height: 57px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    font-size: 29px;
+    background: linear-gradient(145deg,rgba(32,207,255,.17),rgba(168,85,247,.15));
+    border: 1px solid rgba(32,207,255,.3);
+    box-shadow: 0 0 20px rgba(32,207,255,.12);
+}
+
+.arcade-game-card strong {
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.arcade-game-card small {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.play-label {
+    margin-top: 7px;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    font: 800 13px Arial,sans-serif;
+    text-shadow: 0 0 12px rgba(255,209,102,.35);
+}
+
+/* دکمه بازگشت داخل بازی‌ها */
+
+.number-memory .back-button,
+.memory-cards-game .back-button,
+.sequence-game .back-button {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    right: auto;
+    padding: 10px 17px;
+    z-index: 2;
+}
+
+/* دکمه‌های Number Memory */
+
+.number-memory button {
+    min-width: 150px;
+    padding: 13px 22px;
+    margin: 8px 5px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.number-memory button:hover:not(:disabled) {
+    box-shadow: 0 0 20px rgba(32,207,255,.2);
+}
+
+.number-memory input {
+    border: 1px solid rgba(32,207,255,.4);
+    border-radius: 12px;
+    background: linear-gradient(135deg,#152541,#101b34);
+    color: white;
+    padding: 13px;
+    outline: none;
+    transition: .25s ease;
+}
+
+/* Memory Cards */
+
+.memory-cards-game .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 14px;
+    max-width: 540px;
+    margin: 28px auto;
+}
+
+.memory-cards-game .memory-card {
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(32,207,255,.4);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 30% 20%,rgba(32,207,255,.24),transparent 65%),
+        linear-gradient(145deg,#343064,#172d4c);
+    color: var(--blue);
+    font-size: clamp(25px,5vw,42px);
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(0,0,0,.3);
+    transition: .25s ease;
+}
+
+.memory-cards-game .memory-card:hover:not(:disabled) {
+    transform: translateY(-4px) scale(1.03);
+    border-color: var(--blue);
+    box-shadow: 0 0 20px rgba(32,207,255,.25);
+}
+
+.memory-cards-game .memory-card:active:not(:disabled) {
+    transform: scale(.95);
+}
+
+.memory-cards-game .memory-card.matched {
+    border-color: var(--cyan);
+    background:
+        radial-gradient(circle,rgba(25,240,208,.28),transparent 75%),
+        linear-gradient(145deg,#12665c,#123d45);
+    color: var(--cyan);
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(25,240,208,.25);
+    cursor: default;
+}
+
+.memory-cards-game .memory-card:disabled:not(.matched) {
+    opacity: .7;
+    cursor: default;
+}
+
+.memory-cards-game #restartBtn {
+    min-width: 170px;
+    padding: 13px 24px;
+    margin: 18px auto;
+    border: 1px solid rgba(255,209,102,.55);
+    border-radius: 12px;
+    background: linear-gradient(135deg,#51401e,#30234e);
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.memory-cards-game #restartBtn:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: 0 0 20px rgba(32,207,255,.2);
+    transform: translateY(-3px);
+}
+
+/* Sequence Memory */
+
+.sequence-game .sequence-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(110px,155px));
+    justify-content: center;
+    gap: 16px;
+    margin: 30px auto;
+}
+
+.sequence-game .sequence-color {
+    width: 100%;
+    aspect-ratio: 1;
+    border: 3px solid rgba(255,255,255,.2);
+    border-radius: 24px;
+    cursor: pointer;
+    opacity: .75;
+    filter: brightness(.85) saturate(1.1);
+    box-shadow: 0 6px 18px rgba(0,0,0,.35);
+    transition: filter .2s ease,opacity .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+
+.sequence-game .sequence-color.active {
+    opacity: 1;
+    filter: brightness(1.4) saturate(1.3);
+    border-color: white;
+    transform: scale(1.06);
+    box-shadow:
+        0 0 15px rgba(255,255,255,.45),
+        0 0 30px currentColor;
+}
+
+.sequence-game .sequence-color:disabled {
+    cursor: default;
+}
+
+.sequence-game .sequence-color:not(:disabled):active {
+    transform: scale(.94);
+    filter: brightness(1.35);
+}
+
+.sequence-game #sequenceStart {
+    min-width: 170px;
+    padding: 13px 24px;
+    margin: 18px auto;
+    border: 1px solid rgba(255,209,102,.55);
+    border-radius: 12px;
+    background: linear-gradient(135deg,#51401e,#30234e);
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.sequence-game #sequenceStart:hover:not(:disabled) {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: 0 0 20px rgba(32,207,255,.2);
+    transform: translateY(-3px);
+}
+
+/* انیمیشن */
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* نمایش موبایل */
+
+@media (max-width: 600px) {
+    .app {
+        width: calc(100% - 28px);
+        padding-top: 24px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+    }
+
+    .category-card {
+        min-height: 150px;
+        padding: 17px 14px;
+    }
+
+    .welcome {
+        margin: 35px 0;
+        padding: 28px 20px;
+    }
+
+    .memory-games {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .memory-header {
+        padding: 27px 20px;
+    }
+
+    .memory-header > a {
+        top: 12px;
+        left: 12px;
+        padding: 8px 13px;
+        font-size: 12px;
+    }
+
+    .arcade-game-card {
+        min-height: 175px;
+    }
+
+    .memory-card {
+        min-height: 65px;
+        font-size: 24px;
+    }
+
+    .memory-cards-game .cards-grid {
+        gap: 9px;
+        margin: 22px auto;
+    }
+
+    .memory-cards-game .memory-card {
+        border-radius: 12px;
+    }
+
+    .number-memory .back-button,
+    .memory-cards-game .back-button,
+    .sequence-game .back-button {
+        top: 12px;
+        left: 12px;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .number-memory button {
+        width: 100%;
+        margin: 7px 0;
+    }
+
+    .sequence-game .sequence-grid {
+        grid-template-columns: repeat(2,minmax(90px,125px));
+        gap: 12px;
+    }
+
+    .sequence-game .sequence-color {
+        border-radius: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }
